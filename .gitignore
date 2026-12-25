@@ -1,0 +1,10 @@
+# Gradle caches and module outputs
+.gradle/
+**/app/build/
+**/build/
+!/build/
+!/build/QSFire-FireTV-Diagnostic.apk
+local.properties
+*.iml
+.idea/
+.DS_Store
