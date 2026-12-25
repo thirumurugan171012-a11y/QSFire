@@ -1,1 +1,50 @@
 
+name: Build QuickShare FireTV APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: gradle assembleDebug
+
+      - name: Save APK in build folder
+        run: |
+          mkdir -p build
+          cp app/build/outputs/apk/debug/*.apk build/QuickShare-FireTV.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuickShare-FireTV-APK
+          path: build/QuickShare-FireTV.apk
+
+      - name: Commit APK to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/QuickShare-FireTV.apk
+          git commit -m "Update QuickShare FireTV APK" || echo "No APK changes"
+          git push
