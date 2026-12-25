@@ -16,3 +16,7 @@ The green **READY TO RECEIVE FILES** banner means only that the local Wi-Fi uplo
 
 ## Build
 Use the included GitHub Actions workflow (`Actions` → `Build QSFire APK` → `Run workflow`) or push the project to the `main` branch. The workflow uses JDK 17 and Gradle 8.9.
+
+
+## v1.5 build fix
+The GitHub Actions workflow removes stale Groovy Gradle scripts (`build.gradle`, `settings.gradle`, and `app/build.gradle`) before configuration so they cannot shadow the Kotlin DSL Android application scripts. It then verifies that assembleDebug exists before building.

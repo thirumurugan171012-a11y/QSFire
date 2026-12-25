@@ -1,8 +1,8 @@
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.compose")
+    id("com.android.application") version "8.7.3"
+    id("org.jetbrains.kotlin.android") version "2.0.21"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21"
 }
 
 android {
@@ -13,8 +13,8 @@ android {
         applicationId = "com.example.quickshare"
         minSdk = 23
         targetSdk = 28
-        versionCode = 3
-        versionName = "1.3-startup-checks"
+        versionCode = 4
+        versionName = "1.5-gradle-fix"
     }
 
     compileOptions {
