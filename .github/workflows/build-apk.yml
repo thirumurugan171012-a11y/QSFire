@@ -33,7 +33,7 @@ jobs:
       - name: Save APK in build folder
         run: |
           mkdir -p build
-          cp app/build/outputs/apk/debug/*.apk build/QuickShare-FireTV.apk
+          cp build/QuickShare-FireTV.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
